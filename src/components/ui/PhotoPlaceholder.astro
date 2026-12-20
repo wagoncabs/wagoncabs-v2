@@ -1,0 +1,18 @@
+---
+/** A grey box that marks where a real photo will go. Swap it for an <img> when the photo exists. */
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: extraClasses } = Astro.props;
+---
+
+<div
+  class:list={[
+    'flex items-center justify-center rounded-2xl border border-line bg-placeholder text-[15px] font-semibold text-muted',
+    extraClasses,
+  ]}
+>
+  {label}
+</div>

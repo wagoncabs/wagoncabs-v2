@@ -1,0 +1,25 @@
+---
+import { bookingSteps } from '../../data/pageContent';
+import Container from '../layout/Container.astro';
+import SectionHeading from '../layout/SectionHeading.astro';
+---
+
+<section id="how-it-works" class="bg-surface py-16 md:py-20">
+  <Container>
+    <SectionHeading title="Booking in three steps" />
+
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        bookingSteps.map((step) => (
+          <div data-reveal class="flex flex-col gap-3 rounded-2xl border border-line bg-white p-7">
+            <span class="flex size-10 items-center justify-center rounded-full bg-brand text-lg font-extrabold">
+              {step.stepNumber}
+            </span>
+            <h3 class="text-xl font-bold">{step.title}</h3>
+            <p class="leading-relaxed text-ink-soft">{step.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

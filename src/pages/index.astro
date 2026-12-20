@@ -1,11 +1,29 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import FleetSection from '../components/fleet/FleetSection';
+import FinalCtaBand from '../components/sections/FinalCtaBand.astro';
+import FindUsSection from '../components/sections/FindUsSection.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import HowItWorksSection from '../components/sections/HowItWorksSection.astro';
+import RequirementsSection from '../components/sections/RequirementsSection.astro';
+import TrustStrip from '../components/sections/TrustStrip.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildLocalBusinessSchema } from '../lib/structuredData';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const pageTitle = 'Rent a Car & Cab Service in Anuradhapura | WagonCabs';
+const pageDescription =
+  'Rent a car or hire a cab in Anuradhapura. Clear daily rates, well-maintained vehicles, free pickup in town. Book on WhatsApp.';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  structuredData={[buildLocalBusinessSchema()]}
+>
+  <HeroSection />
+  <TrustStrip />
+  <FleetSection client:load />
+  <HowItWorksSection />
+  <RequirementsSection />
+  <FindUsSection />
+  <FinalCtaBand />
+</BaseLayout>

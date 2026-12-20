@@ -1,0 +1,46 @@
+---
+import { siteNavigationLinks } from '../../data/navigation';
+import { siteInfo } from '../../data/siteInfo';
+import { isCurrentPage } from '../../lib/urls';
+import { buildWhatsAppLink } from '../../lib/whatsapp';
+import Button from '../ui/Button.astro';
+import Container from './Container.astro';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-white">
+  <Container class="flex min-h-[4.5rem] items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2.5 text-xl font-extrabold">
+      <span
+        class="flex size-10 items-center justify-center rounded-lg border-[1.5px] border-dashed border-line-strong text-[10px] font-semibold text-muted"
+      >
+        logo
+      </span>
+      {siteInfo.businessName}
+    </a>
+
+    <nav aria-label="Primary" class="hidden gap-7 text-[15px] font-medium md:flex">
+      {
+        siteNavigationLinks.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isCurrentPage(link.href, currentPath) ? 'page' : undefined}
+            class="hover:underline aria-[current=page]:font-bold aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href={siteInfo.phoneDialLink} class="hidden text-[15px] font-semibold sm:inline">
+        {siteInfo.phoneDisplay}
+      </a>
+      <Button href={buildWhatsAppLink()} opensInNewTab class="min-h-11 px-5 text-[15px]">
+        WhatsApp us
+      </Button>
+    </div>
+  </Container>
+</header>

@@ -1,0 +1,22 @@
+---
+import { buildWhatsAppLink } from '../../lib/whatsapp';
+import Container from '../layout/Container.astro';
+import Button from '../ui/Button.astro';
+
+const helpMeChooseMessage = 'Hi WagonCabs, I need help choosing a vehicle for my trip.';
+---
+
+<section class="bg-ink py-16 text-white">
+  <Container class="flex flex-wrap items-center justify-between gap-6">
+    <div data-reveal class="flex max-w-2xl flex-col gap-2">
+      <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">Not sure which car fits your trip?</h2>
+      <p class="text-[17px] leading-relaxed text-[#d0d0d0]">
+        Tell us where you are going and how many people. We will suggest the right vehicle.
+      </p>
+    </div>
+
+    <Button href={buildWhatsAppLink(helpMeChooseMessage)} opensInNewTab size="large">
+      Chat on WhatsApp
+    </Button>
+  </Container>
+</section>

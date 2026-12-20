@@ -1,0 +1,48 @@
+---
+import AboutHero from '../components/about/AboutHero.astro';
+import FaqSection from '../components/about/FaqSection.astro';
+import ServicesSection from '../components/about/ServicesSection.astro';
+import StatsStrip from '../components/about/StatsStrip.astro';
+import StorySection from '../components/about/StorySection.astro';
+import WhyChooseUsSection from '../components/about/WhyChooseUsSection.astro';
+import FinalCtaBand from '../components/sections/FinalCtaBand.astro';
+import FindUsSection from '../components/sections/FindUsSection.astro';
+import { aboutPageMeta, buildFaqItems } from '../data/aboutContent';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  buildAboutPageSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildLocalBusinessSchema,
+} from '../lib/structuredData';
+import type { BreadcrumbItem } from '../types/content';
+
+const faqItems = buildFaqItems();
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', path: '/' },
+  { name: 'About us', path: aboutPageMeta.path },
+];
+
+const structuredData = [
+  buildLocalBusinessSchema(),
+  buildAboutPageSchema(aboutPageMeta),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildFaqSchema(faqItems),
+];
+---
+
+<BaseLayout
+  title={aboutPageMeta.title}
+  description={aboutPageMeta.description}
+  structuredData={structuredData}
+>
+  <AboutHero breadcrumbs={breadcrumbs} />
+  <StatsStrip />
+  <StorySection />
+  <ServicesSection />
+  <WhyChooseUsSection />
+  <FaqSection faqItems={faqItems} />
+  <FindUsSection />
+  <FinalCtaBand />
+</BaseLayout>

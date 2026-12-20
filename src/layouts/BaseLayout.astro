@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import SeoHead from '../components/seo/SeoHead.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  structuredData?: object[];
+}
+
+const { title, description, structuredData } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead
+      title={title}
+      description={description}
+      path={Astro.url.pathname}
+      structuredData={structuredData}
+    />
+  </head>
+  <body>
+    <SiteHeader />
+    <main>
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script>
+      import { initPageAnimations } from '../animations/initPageAnimations';
+
+      initPageAnimations();
+    </script>
+  </body>
+</html>

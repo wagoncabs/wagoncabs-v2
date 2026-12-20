@@ -1,0 +1,23 @@
+---
+import { getButtonClasses, type ButtonSize, type ButtonVariant } from '../../lib/buttonStyles';
+
+interface Props {
+  href: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  /** Use for links that leave the site, such as WhatsApp. */
+  opensInNewTab?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'brand', size = 'regular', opensInNewTab = false, class: extraClasses } = Astro.props;
+---
+
+<a
+  href={href}
+  target={opensInNewTab ? '_blank' : undefined}
+  rel={opensInNewTab ? 'noopener noreferrer' : undefined}
+  class:list={[getButtonClasses(variant, size), extraClasses]}
+>
+  <slot />
+</a>

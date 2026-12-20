@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<div data-reveal class="flex flex-col gap-2">
+  <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">{title}</h2>
+  {description && <p class="text-[17px] text-muted">{description}</p>}
+</div>

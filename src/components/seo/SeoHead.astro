@@ -1,0 +1,44 @@
+---
+/** Everything search engines and link previews read from a page's <head>. */
+import { siteInfo } from '../../data/siteInfo';
+import { toAbsoluteUrl } from '../../lib/urls';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page's own path, such as "/about-us". */
+  path: string;
+  structuredData?: object[];
+}
+
+const { title, description, path, structuredData = [] } = Astro.props;
+
+const canonicalUrl = toAbsoluteUrl(path);
+const socialImageUrl = siteInfo.socialPreviewImagePath
+  ? toAbsoluteUrl(siteInfo.socialPreviewImagePath)
+  : undefined;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href={canonicalUrl} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteInfo.businessName} />
+<meta property="og:locale" content="en_LK" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+{socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+
+<meta name="twitter:card" content={socialImageUrl ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
+
+{
+  structuredData.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}

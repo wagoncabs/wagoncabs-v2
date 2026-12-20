@@ -1,0 +1,29 @@
+---
+import { siteInfo } from '../../data/siteInfo';
+import { vehicles } from '../../data/vehicles';
+import { formatRupees } from '../../lib/formatters';
+import { findCheapestDailyRate } from '../../lib/vehicleFilters';
+import Container from '../layout/Container.astro';
+
+const { score, reviewCount } = siteInfo.googleRating;
+
+const stats = [
+  { value: `${vehicles.length}`, label: 'Vehicles to choose from' },
+  { value: `${score} / 5`, label: `${reviewCount} Google reviews` },
+  { value: 'Free', label: 'Pickup within town' },
+  { value: `From ${formatRupees(findCheapestDailyRate(vehicles))}`, label: 'Per 24 hours' },
+];
+---
+
+<section aria-label="WagonCabs at a glance" class="border-b border-line">
+  <Container class="grid grid-cols-2 gap-6 py-8 lg:grid-cols-4">
+    {
+      stats.map((stat) => (
+        <div data-reveal class="flex flex-col gap-1">
+          <span class="text-2xl font-extrabold md:text-3xl">{stat.value}</span>
+          <span class="text-sm text-muted">{stat.label}</span>
+        </div>
+      ))
+    }
+  </Container>
+</section>
