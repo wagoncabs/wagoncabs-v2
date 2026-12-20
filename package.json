@@ -13,6 +13,7 @@
     "@astrojs/react": "^4.0.0",
     "@astrojs/sitemap": "^3.2.0",
     "@fontsource-variable/inter": "^5.1.0",
+    "@prismicio/client": "^7.24.0",
     "@tailwindcss/vite": "^4.0.0",
     "astro": "^5.0.0",
     "gsap": "^3.12.5",
