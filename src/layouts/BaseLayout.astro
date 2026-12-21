@@ -1,9 +1,9 @@
 ---
-import '@fontsource-variable/inter';
-import '../styles/global.css';
-import SiteFooter from '../components/layout/SiteFooter.astro';
-import SiteHeader from '../components/layout/SiteHeader.astro';
-import SeoHead from '../components/seo/SeoHead.astro';
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import SiteFooter from "../components/layout/SiteFooter.astro";
+import SiteHeader from "../components/layout/SiteHeader.astro";
+import SeoHead from "../components/seo/SeoHead.astro";
 
 interface Props {
   title: string;
@@ -17,6 +17,9 @@ const { title, description, structuredData } = Astro.props;
 <!doctype html>
 <html lang="en">
   <head>
+    <link rel="icon" href="/logo.svg" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="logo.svg" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <SeoHead
@@ -34,7 +37,7 @@ const { title, description, structuredData } = Astro.props;
     <SiteFooter />
 
     <script>
-      import { initPageAnimations } from '../animations/initPageAnimations';
+      import { initPageAnimations } from "../animations/initPageAnimations";
 
       initPageAnimations();
     </script>

@@ -1,43 +1,47 @@
 ---
-import { rentalPrinciples, rentalRequirements } from '../../data/pageContent';
-import Container from '../layout/Container.astro';
-import SectionHeading from '../layout/SectionHeading.astro';
+import { rentalPrinciples, rentalRequirements } from "../../data/pageContent";
+import Container from "../layout/Container.astro";
+import SectionHeading from "../layout/SectionHeading.astro";
 ---
 
 <section id="requirements" class="py-16 md:py-20">
   <Container>
-    <SectionHeading title="Before you book" description="Three things to have ready on pickup day." />
+    <SectionHeading
+      title="Before you book"
+      description="Three things to have ready on pickup day."
+    />
 
     <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-      {
-        rentalRequirements.map((requirement) => (
-          <div data-reveal class="flex items-start gap-4 rounded-2xl border border-line p-6">
-            <span
-              class="flex size-14 flex-none items-center justify-center rounded-xl border-[1.5px] border-dashed border-line-strong text-[11px] font-semibold text-muted"
-            >
-              icon
-            </span>
-            <div class="flex flex-col gap-1.5">
-              <h3 class="text-lg font-bold">{requirement.title}</h3>
-              <p class="text-[15px] leading-relaxed text-ink-soft">{requirement.description}</p>
-            </div>
+      {rentalRequirements.map((requirement) => (
+        <div
+          data-reveal
+          class="flex items-start gap-4 rounded-2xl border border-line p-6"
+        >
+          <span class="flex size-14 flex-none items-center justify-center rounded-xl border-[1.5px] border-dashed border-line-strong text-[11px] font-semibold text-muted">
+            <img src={requirement.icon.src} alt="" />
+          </span>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="text-lg font-bold">{requirement.title}</h3>
+            <p class="text-[15px] leading-relaxed text-ink-soft">
+              {requirement.description}
+            </p>
           </div>
-        ))
-      }
+        </div>
+      ))}
     </div>
 
     <div
       data-reveal
       class="mt-6 grid grid-cols-1 gap-6 rounded-2xl border border-line bg-surface px-8 py-7 md:grid-cols-2"
     >
-      {
-        rentalPrinciples.map((principle) => (
-          <div class="flex flex-col gap-1.5">
-            <h3 class="text-lg font-bold">{principle.title}</h3>
-            <p class="text-[15px] leading-relaxed text-ink-soft">{principle.description}</p>
-          </div>
-        ))
-      }
+      {rentalPrinciples.map((principle) => (
+        <div class="flex flex-col gap-1.5">
+          <h3 class="text-lg font-bold">{principle.title}</h3>
+          <p class="text-[15px] leading-relaxed text-ink-soft">
+            {principle.description}
+          </p>
+        </div>
+      ))}
     </div>
   </Container>
 </section>

@@ -27,3 +27,5 @@ pnpm-debug.log*
 worker-configuration.d.ts
 
 .cloudflare
+
+.netlify/

@@ -1,38 +1,46 @@
 ---
-import { storyBlocks } from '../../data/aboutContent';
-import Container from '../layout/Container.astro';
-import Photo from '../ui/Photo.astro';
+import { storyBlocks } from "../../data/aboutContent";
+import Container from "../layout/Container.astro";
+import Photo from "../ui/Photo.astro";
 ---
 
 <section class="py-16 md:py-20">
   <Container class="flex flex-col gap-16 md:gap-20">
-    {
-      storyBlocks.map((storyBlock, blockIndex) => {
-        // Every second block puts the photo on the left, so the page does not feel repetitive.
-        const isPhotoFirst = blockIndex % 2 === 1;
-
-        return (
-          <div class="flex flex-wrap items-center gap-10 md:gap-14">
-            <div
-              data-reveal
-              class:list={['flex min-w-0 flex-[1_1_24rem] flex-col gap-4', isPhotoFirst && 'lg:order-2']}
-            >
-              <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">{storyBlock.heading}</h2>
-              {storyBlock.paragraphs.map((paragraph) => (
-                <p class="text-lg leading-relaxed text-ink-soft">{paragraph}</p>
-              ))}
-            </div>
-
-            <div data-reveal class:list={['min-w-0 flex-[1_1_24rem]', isPhotoFirst && 'lg:order-1']}>
-              <Photo
-                alt={storyBlock.photoAltText}
-                placeholderLabel={storyBlock.photoPlaceholderLabel}
-                class="aspect-[4/3] w-full"
-              />
-            </div>
+    {storyBlocks.map((storyBlock, blockIndex) => {
+      const isPhotoFirst = blockIndex % 2 === 1;
+      return (
+        <div class="flex flex-wrap items-center gap-10 md:gap-14">
+          <div
+            data-reveal
+            class:list={[
+              "flex min-w-0 flex-[1_1_24rem] flex-col gap-4",
+              isPhotoFirst && "lg:order-2",
+            ]}
+          >
+            <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">
+              {storyBlock.heading}
+            </h2>
+            {storyBlock.paragraphs.map((paragraph) => (
+              <p class="text-lg leading-relaxed text-ink-soft">{paragraph}</p>
+            ))}
           </div>
-        );
-      })
-    }
+
+          <div
+            data-reveal
+            class:list={[
+              "min-w-0 flex-[1_1_24rem]",
+              isPhotoFirst && "lg:order-1",
+            ]}
+          >
+            <Photo
+              src={`/about-us/story-${blockIndex}.webp`}
+              alt={storyBlock.photoAltText}
+              placeholderLabel={storyBlock.photoPlaceholderLabel}
+              class="aspect-[4/3] w-full"
+            />
+          </div>
+        </div>
+      );
+    })}
   </Container>
 </section>

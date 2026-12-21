@@ -4,7 +4,6 @@ import { vehicles } from "../../data/vehicles";
 import HeroSearchForm from "../fleet/HeroSearchForm";
 import Container from "../layout/Container.astro";
 import Button from "../ui/Button.astro";
-import PhotoPlaceholder from "../ui/PhotoPlaceholder.astro";
 import { formatRupees } from "../../lib/formatters";
 import { findCheapestDailyRate } from "../../lib/vehicleFilters";
 
@@ -49,7 +48,11 @@ const cheapestDailyRate = formatRupees(findCheapestDailyRate(vehicles));
       </div>
 
       <div data-hero-intro class="min-w-0 flex-[1_1_26rem]">
-        <PhotoPlaceholder label="Hero photo" class="aspect-[4/3] w-full" />
+        <img
+          src="/home/hero-img.webp"
+          alt="wagoncabs anuradhapura car rental service located in anuradhapura airport road"
+          class="aspect-[4/3] w-full"
+        />
       </div>
     </div>
 

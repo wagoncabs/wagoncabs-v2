@@ -10,6 +10,7 @@ export interface BookingStep {
 }
 
 export interface InfoCard {
+  icon: ImageMetadata;
   title: string;
   description: string;
 }

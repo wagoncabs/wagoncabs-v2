@@ -1,11 +1,11 @@
 ---
-import { siteInfo } from '../../data/siteInfo';
-import { buildWhatsAppLink } from '../../lib/whatsapp';
-import type { BreadcrumbItem } from '../../types/content';
-import Container from '../layout/Container.astro';
-import Breadcrumbs from '../ui/Breadcrumbs.astro';
-import Button from '../ui/Button.astro';
-import Photo from '../ui/Photo.astro';
+import { siteInfo } from "../../data/siteInfo";
+import { buildWhatsAppLink } from "../../lib/whatsapp";
+import type { BreadcrumbItem } from "../../types/content";
+import Container from "../layout/Container.astro";
+import Breadcrumbs from "../ui/Breadcrumbs.astro";
+import Button from "../ui/Button.astro";
+import Photo from "../ui/Photo.astro";
 
 interface Props {
   breadcrumbs: BreadcrumbItem[];
@@ -29,18 +29,32 @@ const { breadcrumbs } = Astro.props;
           Based in Ganikulama, Anuradhapura
         </span>
 
-        <h1 data-hero-intro class="text-4xl font-extrabold leading-[1.1] tracking-tight md:text-[3.25rem]">
+        <h1
+          data-hero-intro
+          class="text-4xl font-extrabold leading-[1.1] tracking-tight md:text-[3.25rem]"
+        >
           About WagonCabs, your Anuradhapura cab service
         </h1>
 
-        <p data-hero-intro class="max-w-[32rem] text-xl leading-relaxed text-ink-soft">
-          We make it simple to rent a cab in Anuradhapura. Choose a well-maintained vehicle, pay a clear
-          daily rate, and we bring it to you for free anywhere in town.
+        <p
+          data-hero-intro
+          class="max-w-[32rem] text-xl leading-relaxed text-ink-soft"
+        >
+          We make it simple to rent a cab in Anuradhapura. Choose a
+          well-maintained vehicle, pay a clear daily rate, and we bring it to
+          you for free anywhere in town.
         </p>
 
         <div data-hero-intro class="flex flex-wrap items-center gap-3">
-          <Button href="/#fleet" size="large">Browse vehicles</Button>
-          <Button href={buildWhatsAppLink()} opensInNewTab variant="outline" size="large">
+          <Button href="/#fleet" size="large">
+            Browse vehicles
+          </Button>
+          <Button
+            href={buildWhatsAppLink()}
+            opensInNewTab
+            variant="outline"
+            size="large"
+          >
             Chat on WhatsApp
           </Button>
         </div>
@@ -48,6 +62,7 @@ const { breadcrumbs } = Astro.props;
 
       <div data-hero-intro class="min-w-0 flex-[1_1_26rem]">
         <Photo
+          src="/about-us/main.webp"
           alt={`The ${siteInfo.businessName} team and rental cars at our base in Ganikulama, Anuradhapura`}
           placeholderLabel="Photo: our team and vehicles"
           class="aspect-[4/3] w-full"
