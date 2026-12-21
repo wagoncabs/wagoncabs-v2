@@ -1,12 +1,12 @@
 ---
-import { siteInfo } from '../../data/siteInfo';
-import { vehicles } from '../../data/vehicles';
-import HeroSearchForm from '../fleet/HeroSearchForm';
-import Container from '../layout/Container.astro';
-import Button from '../ui/Button.astro';
-import PhotoPlaceholder from '../ui/PhotoPlaceholder.astro';
-import { formatRupees } from '../../lib/formatters';
-import { findCheapestDailyRate } from '../../lib/vehicleFilters';
+import { siteInfo } from "../../data/siteInfo";
+import { vehicles } from "../../data/vehicles";
+import HeroSearchForm from "../fleet/HeroSearchForm";
+import Container from "../layout/Container.astro";
+import Button from "../ui/Button.astro";
+import PhotoPlaceholder from "../ui/PhotoPlaceholder.astro";
+import { formatRupees } from "../../lib/formatters";
+import { findCheapestDailyRate } from "../../lib/vehicleFilters";
 
 const { score, reviewCount } = siteInfo.googleRating;
 const cheapestDailyRate = formatRupees(findCheapestDailyRate(vehicles));
@@ -23,18 +23,28 @@ const cheapestDailyRate = formatRupees(findCheapestDailyRate(vehicles));
           {score} rating · {reviewCount} Google reviews
         </span>
 
-        <h1 data-hero-intro class="text-4xl font-extrabold leading-[1.1] tracking-tight md:text-[3.25rem]">
+        <h1
+          data-hero-intro
+          class="text-4xl font-extrabold leading-[1.1] tracking-tight md:text-[3.25rem]"
+        >
           Rent a car or cab in Anuradhapura
         </h1>
 
-        <p data-hero-intro class="max-w-[32rem] text-xl leading-relaxed text-ink-soft">
-          Well-maintained vehicles, clear daily rates, free pickup within town. From {cheapestDailyRate} per
-          24 hours.
+        <p
+          data-hero-intro
+          class="max-w-[32rem] text-xl leading-relaxed text-ink-soft"
+        >
+          Well-maintained vehicles, clear daily rates, free pickup within town.
+          From {cheapestDailyRate} per 24 hours.
         </p>
 
         <div data-hero-intro class="flex flex-wrap items-center gap-3">
-          <Button href="#fleet" size="large">See available vehicles</Button>
-          <Button href={siteInfo.phoneDialLink} variant="outline" size="large">Call us</Button>
+          <Button href="#fleet" size="large">
+            See available vehicles
+          </Button>
+          <Button href={siteInfo.phoneDialLink} variant="outline" size="large">
+            Call us
+          </Button>
         </div>
       </div>
 
