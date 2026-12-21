@@ -1,7 +1,7 @@
 ---
 /** Everything search engines and link previews read from a page's <head>. */
-import { siteInfo } from '../../data/siteInfo';
-import { toAbsoluteUrl } from '../../lib/urls';
+import { siteInfo } from "../../data/siteInfo";
+import { toAbsoluteUrl } from "../../lib/urls";
 
 interface Props {
   title: string;
@@ -32,13 +32,14 @@ const socialImageUrl = siteInfo.socialPreviewImagePath
 <meta property="og:url" content={canonicalUrl} />
 {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
 
-<meta name="twitter:card" content={socialImageUrl ? 'summary_large_image' : 'summary'} />
+<meta
+  name="twitter:card"
+  content={socialImageUrl ? "summary_large_image" : "summary"}
+/>
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
 
-{
-  structuredData.map((schema) => (
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  ))
-}
+{structuredData.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

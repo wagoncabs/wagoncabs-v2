@@ -8,10 +8,12 @@ export interface Vehicle {
   photoUrl?: string;
 }
 
-export type SeatFilter = 'any' | '4' | '7';
-export type BudgetBand = 'any' | 'under-6000' | '6000-to-7999' | '8000-and-above';
-export type DrivingOption = 'self-drive' | 'with-driver';
-export type SortOrder = 'price-low-to-high' | 'price-high-to-low' | 'most-seats';
+export type SeatFilter = "any" | "4" | "7";
+export type BudgetBand =
+  "any" | "under-6000" | "6000-to-7999" | "8000-and-above";
+export type DrivingOption = "self-drive" | "with-driver";
+export type SortOrder =
+  "price-low-to-high" | "price-high-to-low" | "most-seats";
 
 export interface FleetFilters {
   seats: SeatFilter;

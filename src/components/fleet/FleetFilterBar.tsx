@@ -1,6 +1,6 @@
-import { SEAT_OPTIONS, SORT_OPTIONS } from '../../data/fleetFilterOptions';
-import type { FleetFilters } from '../../types/fleet';
-import { SelectField } from '../ui/SelectField';
+import { SEAT_OPTIONS, SORT_OPTIONS } from "../../data/fleetFilterOptions";
+import type { FleetFilters } from "../../types/fleet";
+import { SelectField } from "../ui/SelectField";
 
 interface FleetFilterBarProps {
   filters: FleetFilters;
@@ -15,8 +15,8 @@ interface FilterChipProps {
 
 function FilterChip({ label, isSelected, onSelect }: FilterChipProps) {
   const stateClasses = isSelected
-    ? 'border-ink bg-ink text-white'
-    : 'border-line-strong bg-white text-ink hover:bg-surface';
+    ? "border-ink bg-ink text-white"
+    : "border-line-strong bg-white text-ink hover:bg-surface";
 
   return (
     <button
@@ -30,20 +30,29 @@ function FilterChip({ label, isSelected, onSelect }: FilterChipProps) {
   );
 }
 
-export function FleetFilterBar({ filters, onFiltersChange }: FleetFilterBarProps) {
-  const isUnderSixThousandSelected = filters.budget === 'under-6000';
+export function FleetFilterBar({
+  filters,
+  onFiltersChange,
+}: FleetFilterBarProps) {
+  const isUnderSixThousandSelected = filters.budget === "under-6000";
 
   function toggleUnderSixThousand() {
-    onFiltersChange({ budget: isUnderSixThousandSelected ? 'any' : 'under-6000' });
+    onFiltersChange({
+      budget: isUnderSixThousandSelected ? "any" : "under-6000",
+    });
   }
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <div role="group" aria-label="Quick filters" className="flex flex-wrap gap-2.5">
+      <div
+        role="group"
+        aria-label="Quick filters"
+        className="flex flex-wrap gap-2.5"
+      >
         {SEAT_OPTIONS.map((seatOption) => (
           <FilterChip
             key={seatOption.value}
-            label={seatOption.value === 'any' ? 'All' : seatOption.label}
+            label={seatOption.value === "any" ? "All" : seatOption.label}
             isSelected={filters.seats === seatOption.value}
             onSelect={() => onFiltersChange({ seats: seatOption.value })}
           />

@@ -1,23 +1,29 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from "react";
 import {
   BUDGET_OPTIONS,
   DEFAULT_FLEET_FILTERS,
   DRIVING_OPTIONS,
   SEAT_OPTIONS,
-} from '../../data/fleetFilterOptions';
-import { getButtonClasses } from '../../lib/buttonStyles';
-import { publishFleetFilters } from '../../lib/fleetFilterSync';
-import type { FleetFilters } from '../../types/fleet';
-import { SelectField } from '../ui/SelectField';
+} from "../../data/fleetFilterOptions";
+import { getButtonClasses } from "../../lib/buttonStyles";
+import { publishFleetFilters } from "../../lib/fleetFilterSync";
+import type { FleetFilters } from "../../types/fleet";
+import { SelectField } from "../ui/SelectField";
 
 function scrollToFleetSection(): void {
-  const fleetSection = document.getElementById('fleet');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  fleetSection?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  const fleetSection = document.getElementById("fleet");
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  fleetSection?.scrollIntoView({
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+  });
 }
 
 export default function HeroSearchForm() {
-  const [searchChoices, setSearchChoices] = useState<FleetFilters>(DEFAULT_FLEET_FILTERS);
+  const [searchChoices, setSearchChoices] = useState<FleetFilters>(
+    DEFAULT_FLEET_FILTERS,
+  );
 
   function updateChoice(changes: Partial<FleetFilters>) {
     setSearchChoices((currentChoices) => ({ ...currentChoices, ...changes }));
@@ -55,7 +61,10 @@ export default function HeroSearchForm() {
         />
       </div>
 
-      <button type="submit" className={`${getButtonClasses('dark')} h-12 flex-[1_1_200px]`}>
+      <button
+        type="submit"
+        className={`${getButtonClasses("dark")} h-12 flex-[1_1_200px]`}
+      >
         Show vehicles
       </button>
     </form>

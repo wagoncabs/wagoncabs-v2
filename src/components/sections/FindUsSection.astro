@@ -1,10 +1,10 @@
 ---
-import { siteInfo } from '../../data/siteInfo';
-import { buildWhatsAppLink } from '../../lib/whatsapp';
-import Container from '../layout/Container.astro';
-import Button from '../ui/Button.astro';
+import { siteInfo } from "../../data/siteInfo";
+import { buildWhatsAppLink } from "../../lib/whatsapp";
+import Container from "../layout/Container.astro";
+import Button from "../ui/Button.astro";
 
-const hasMapEmbed = siteInfo.googleMapsEmbedUrl !== '';
+const hasMapEmbed = siteInfo.googleMapsEmbedUrl !== "";
 ---
 
 <section id="find-us" class="bg-surface py-16 md:py-20">
@@ -13,18 +13,30 @@ const hasMapEmbed = siteInfo.googleMapsEmbedUrl !== '';
       data-reveal
       class="flex min-w-0 flex-[1_1_21rem] flex-col gap-5 rounded-2xl border border-line bg-white p-8"
     >
-      <h2 class="text-3xl font-extrabold tracking-tight">Find us in Ganikulama</h2>
+      <h2 class="text-3xl font-extrabold tracking-tight">
+        Find us in Ganikulama
+      </h2>
 
       <address class="not-italic leading-relaxed text-ink-soft">
-        {siteInfo.addressLines.map((line) => <span class="block">{line}</span>)}
+        {siteInfo.addressLines.map((line) => (
+          <span class="block">{line}</span>
+        ))}
       </address>
 
       <p class="text-[15px] text-ink-soft">Open: {siteInfo.openingHours}</p>
 
       <div class="flex flex-col gap-3">
-        <Button href={buildWhatsAppLink()} opensInNewTab>Message on WhatsApp</Button>
-        <Button href={siteInfo.phoneDialLink} variant="outline">Call {siteInfo.phoneDisplay}</Button>
-        <Button href={`mailto:${siteInfo.email}`} variant="outline-soft" class="text-[15px]">
+        <Button href={buildWhatsAppLink()} opensInNewTab>
+          Message on WhatsApp
+        </Button>
+        <Button href={siteInfo.phoneDialLink} variant="outline">
+          Call {siteInfo.phoneDisplay}
+        </Button>
+        <Button
+          href={`mailto:${siteInfo.email}`}
+          variant="outline-soft"
+          class="text-[15px]"
+        >
           {siteInfo.email}
         </Button>
       </div>
@@ -34,24 +46,29 @@ const hasMapEmbed = siteInfo.googleMapsEmbedUrl !== '';
       data-reveal
       class="relative min-h-[24rem] min-w-0 flex-[2_1_30rem] overflow-hidden rounded-2xl border border-line bg-placeholder"
     >
-      {
-        hasMapEmbed ? (
-          <iframe
-            title="Map showing the WagonCabs location in Ganikulama"
-            src={siteInfo.googleMapsEmbedUrl}
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            class="absolute inset-0 size-full border-0"
-          />
-        ) : (
-          <div class="flex size-full min-h-[24rem] flex-col items-center justify-center gap-4 p-6 text-center">
-            <span class="font-semibold text-muted">Google Map embed goes here</span>
-            <Button href={siteInfo.googleMapsLink} opensInNewTab variant="outline" class="bg-white">
-              Open in Google Maps
-            </Button>
-          </div>
-        )
-      }
+      {hasMapEmbed ? (
+        <iframe
+          title="Map showing the WagonCabs location in Gnanikkulama"
+          src={siteInfo.googleMapsEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="absolute inset-0 size-full border-0"
+        />
+      ) : (
+        <div class="flex size-full min-h-[24rem] flex-col items-center justify-center gap-4 p-6 text-center">
+          <span class="font-semibold text-muted">
+            Google Map embed goes here
+          </span>
+          <Button
+            href={siteInfo.googleMapsLink}
+            opensInNewTab
+            variant="outline"
+            class="bg-white"
+          >
+            Open in Google Maps
+          </Button>
+        </div>
+      )}
     </div>
   </Container>
 </section>
