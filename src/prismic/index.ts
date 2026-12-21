@@ -1,7 +1,8 @@
 import { Client, createClient } from "@prismicio/client";
+import { getSecret } from "astro:env/server";
 
-const REPOSITORY = import.meta.env.PRISMIC_REPOSITORY;
-const ACCESS_TOKEN = import.meta.env.PRISMIC_ACCESS_TOKEN;
+const REPOSITORY = getSecret("PRISMIC_REPOSITORY");
+const ACCESS_TOKEN = getSecret("PRISMIC_ACCESS_TOKEN");
 let prismicClient: Client;
 
 export function getClient() {
@@ -14,7 +15,7 @@ export function getClient() {
 
 function initializeClient() {
   checkCredentials();
-  return createClient(REPOSITORY, {
+  return createClient(REPOSITORY!, {
     accessToken: ACCESS_TOKEN,
     documentAPIEndpoint: "https://wagoncabs.cdn.prismic.io/api/v2",
   });
