@@ -24,10 +24,10 @@ jobs:
                   cache: npm
 
             - name: Install Dependencies and Build
-              run: npm ci &&  npm run build
+              run: npm ci --include=optional && npm run build
 
-            - name: Deploy
-              uses: cloudflare/wrangler-action@v4
-              with:
+            - name: Deploying
+              run: npx cf deploy
+              env:
                   apiToken: ${{secrets.CLOUDFLARE_API_TOKEN}}
                   accountId: ${{secrets.CLOUDFLARE_ACCOUNT_ID}}
