@@ -1,7 +1,7 @@
 import { Client, createClient } from "@prismicio/client";
 
-const REPOSITORY = import.meta.env.PUBLIC_PRISMIC_REPOSITORY;
-const ACCESS_TOKEN = import.meta.env.PUBLIC_PRISMIC_ACCESS_TOKEN;
+const REPOSITORY = import.meta.env.PRISMIC_REPOSITORY;
+const ACCESS_TOKEN = import.meta.env.PRISMIC_ACCESS_TOKEN;
 let prismicClient: Client;
 
 export function getClient() {

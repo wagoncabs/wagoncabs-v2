@@ -21,6 +21,9 @@ export function filterVehicles(
   vehicles: Vehicle[],
   filters: FleetFilters,
 ): Vehicle[] {
+  if (!vehicles || vehicles.length <= 0) {
+    return [];
+  }
   return vehicles.filter(
     (vehicle) =>
       matchesSeatFilter(vehicle, filters.seats) &&

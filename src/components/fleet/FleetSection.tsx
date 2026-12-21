@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import { useFleetFilters } from "../../hooks/useFleetFilters";
 import { getButtonClasses } from "../../lib/buttonStyles";
 import { selectVehiclesForDisplay } from "../../lib/vehicleFilters";
@@ -14,10 +14,9 @@ export default function FleetSection() {
   const { filters, updateFilters, resetFilters } = useFleetFilters();
   const [isShowingAllVehicles, setIsShowingAllVehicles] = useState(false);
 
-  const matchingVehicles = useMemo(
-    () => selectVehiclesForDisplay(vehicles, filters),
-    [filters, vehicles],
-  );
+  const matchingVehicles = useMemo(() => {
+    return selectVehiclesForDisplay(vehicles, filters);
+  }, [filters, vehicles]);
 
   const visibleVehicles = isShowingAllVehicles
     ? matchingVehicles
@@ -61,19 +60,11 @@ export default function FleetSection() {
         </div>
 
         {hasMoreVehiclesToShow && (
-          <div className="mt-9 flex justify-center">
-            <button
-              type="button"
-              onClick={() =>
-                setIsShowingAllVehicles((isShowingAll) => !isShowingAll)
-              }
-              className={getButtonClasses("outline")}
-            >
-              {isShowingAllVehicles
-                ? "Show fewer vehicles"
-                : `View all ${matchingVehicles.length} vehicles`}
-            </button>
-          </div>
+          <ShowMoreButton
+            isShowingAllVehicles={isShowingAllVehicles}
+            matchingVehiclesCount={matchingVehicles.length}
+            setIsShowingAllVehicles={setIsShowingAllVehicles}
+          />
         )}
       </div>
     </section>
@@ -108,5 +99,29 @@ function EmptyResults({ onResetFilters }: { onResetFilters: () => void }) {
         </a>
       </div>
     </div>
+  );
+}
+
+function ShowMoreButton(props: {
+  setIsShowingAllVehicles: Dispatch<SetStateAction<boolean>>;
+  isShowingAllVehicles: boolean;
+  matchingVehiclesCount: number;
+}) {
+  return (
+    <>
+      <div className="mt-9 flex justify-center">
+        <button
+          type="button"
+          onClick={() =>
+            props.setIsShowingAllVehicles((isShowingAll) => !isShowingAll)
+          }
+          className={getButtonClasses("outline")}
+        >
+          {props.isShowingAllVehicles
+            ? "Show fewer vehicles"
+            : `View all ${props.matchingVehiclesCount} vehicles`}
+        </button>
+      </div>
+    </>
   );
 }
